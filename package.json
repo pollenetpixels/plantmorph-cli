@@ -1,0 +1,45 @@
+{
+  "name": "plantmorph",
+  "version": "0.1.0",
+  "description": "Find a real plant species at real scale and put its free 3D model (GLB) in your project: SketchUp, Blender, Twinmotion, three.js.",
+  "type": "module",
+  "bin": {
+    "plantmorph": "bin/plantmorph.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "3d",
+    "plants",
+    "trees",
+    "landscape",
+    "landscape-architecture",
+    "sketchup",
+    "glb",
+    "gltf",
+    "threejs",
+    "botany",
+    "cli",
+    "ai-agents"
+  ],
+  "homepage": "https://plantmorph.com/plantes/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pollenetpixels/plantmorph-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pollenetpixels/plantmorph-cli/issues"
+  },
+  "author": "Pollen & Pixels (https://pollenetpixels.com)",
+  "license": "MIT"
+}
