@@ -1,6 +1,6 @@
 {
   "name": "plantmorph",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Find a real plant species at real scale and put its free 3D model (GLB) in your project: SketchUp, Blender, Twinmotion, three.js.",
   "type": "module",
   "bin": {
@@ -30,7 +30,12 @@
     "threejs",
     "botany",
     "cli",
-    "ai-agents"
+    "ai-agents",
+    "garden-design",
+    "planting-plan",
+    "3d-models",
+    "blender",
+    "twinmotion"
   ],
   "homepage": "https://plantmorph.com/plantes/",
   "repository": {

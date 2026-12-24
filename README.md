@@ -20,7 +20,7 @@ No install, no account, no key. More than 500 species for landscape design: tree
 
 | Command | What it does |
 |---|---|
-| `plantmorph search <words>` | Find species by botanical name (genus, species, cultivar), French name, family or synonym |
+| `plantmorph search <words>` | Find species by botanical name (genus, species, cultivar), English or French name, family or synonym |
 | `plantmorph add <id or words>` | Save the free Éco GLB of one species in your project |
 | `plantmorph info <id>` | Size, flowering, botanical status, page and credit line |
 | `plantmorph packs` | Selections by type of project (town garden, country hedge…) |
@@ -38,6 +38,7 @@ No install, no account, no key. More than 500 species for landscape design: tree
 | `--json` | Machine-readable output |
 
 ```sh
+npx plantmorph search lavender
 npx plantmorph search --type shrubs --flowering june --max-height 1.5
 npx plantmorph search --pack ville --limit 50 --json
 ```
