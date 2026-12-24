@@ -19,8 +19,8 @@ const CATALOG = {
   site: SITE, count: 4,
   packs: [{ id: 'ville', label_fr: 'Jardin de ville', pitch_fr: 'Petits espaces', species: ['acer_palmatum'] }],
   species: [
-    species('acer_palmatum', { taxon: 'Acer palmatum', name_fr: 'Érable palmé du Japon', family: 'Sapindaceae', group: 'trees', size_m: { height: 4.05, width: 4.72 }, flowering_months: [4, 5] }),
-    species('acer_campestre', { taxon: 'Acer campestre', name_fr: 'Érable champêtre', family: 'Sapindaceae', group: 'trees', size_m: { height: 6, width: 5 } }),
+    species('acer_palmatum', { taxon: 'Acer palmatum', name_fr: 'Érable palmé du Japon', names_en: ['Japanese maple'], family: 'Sapindaceae', group: 'trees', size_m: { height: 4.05, width: 4.72 }, flowering_months: [4, 5] }),
+    species('acer_campestre', { taxon: 'Acer campestre', name_fr: 'Érable champêtre', names_en: ['Field maple', 'Hedge maple'], family: 'Sapindaceae', group: 'trees', size_m: { height: 6, width: 5 } }),
     species('salvia_nemorosa_caradonna', { taxon: 'Salvia nemorosa', cultivar: 'Caradonna', name_fr: 'Sauge des bois', group: 'perennials', size_m: { height: 0.6, width: 0.5 }, flowering_months: [6, 7, 8], status: { level: 'documented', label: 'Documented' } }),
     species('hydrangea_paniculata_limelight', { taxon: 'Hydrangea paniculata', cultivar: 'Limelight', name_fr: 'Hortensia paniculé', family: 'Hydrangeaceae' })
   ]
@@ -76,6 +76,24 @@ test('resolve: an id with hyphens, an exact name, or several candidates', () => 
   assert.equal(several.candidates.length, 2);
 });
 
+test('English names: found in the singular or plural, shown, and never taken for a different species', async () => {
+  assert.deepEqual(search(CATALOG, 'maples').map(s => s.id), ['acer_campestre', 'acer_palmatum']);
+  assert.deepEqual(search(CATALOG, 'hedge maple').map(s => s.id), ['acer_campestre']);
+  assert.equal(resolve(CATALOG, 'japanese maple').species.id, 'acer_palmatum');
+  assert.equal(resolve(CATALOG, 'maple').species, null, 'two maples: the caller chooses');
+  assert.deepEqual(search(CATALOG, 'apple'), [], 'not found inside "maple"');
+  const shared = { species: [species('a_one', { names_en: ['Rock rose'] }), species('b_two', { names_en: ['Rock rose'] })] };
+  assert.equal(resolve(shared, 'rock rose').species, null, 'a name two species carry settles nothing');
+  assert.match((await cli(['info', 'acer-campestre'])).out, /English name\s+Field maple, Hedge maple/);
+  assert.equal(JSON.parse((await cli(['search', 'japanese maple', '--json'])).out).results[0].name_en, 'Japanese maple');
+  assert.equal(JSON.parse((await cli(['search', 'sauge', '--json'])).out).results[0].name_en, null, 'a catalogue without English names still works');
+});
+
+test('the version is the same in the package and in the program', async () => {
+  const pkg = JSON.parse(await fs.readFile(new URL('../package.json', import.meta.url), 'utf8'));
+  assert.equal((await cli(['--version'])).out, pkg.version);
+});
+
 test('options: unknown ones are an error, never ignored', () => {
   assert.deepEqual(parseArgs(['search', 'acer', '--type=trees', '--json']), { command: 'search', words: ['acer'], options: { type: 'trees', json: true } });
   assert.throws(() => parseArgs(['add', 'acer', '--colour', 'red']), /Unknown option --colour/);
@@ -85,7 +103,7 @@ test('options: unknown ones are an error, never ignored', () => {
 test('search prints one line per species and the next command; --json for agents', async () => {
   const text = await cli(['search', 'erable']);
   assert.equal(text.code, EXIT.done);
-  assert.match(text.out, /acer-palmatum\s+Acer palmatum · Érable palmé du Japon · trees · 4.05 m × 4.72 m/);
+  assert.match(text.out, /acer-palmatum\s+Acer palmatum · Japanese maple · Érable palmé du Japon · trees · 4.05 m × 4.72 m/);
   assert.match(text.out, /plantmorph add acer-campestre/);
   const json = await cli(['search', 'sauge', '--json']);
   const data = JSON.parse(json.out);
