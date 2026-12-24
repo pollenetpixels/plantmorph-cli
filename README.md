@@ -14,7 +14,7 @@ SketchUp: File > Import, pick the .glb. three.js: new GLTFLoader().load('/models
 Credit (CC BY 4.0): Acer palmatum by PlantMorph (https://plantmorph.com/plantes/acer-palmatum), CC BY 4.0
 ```
 
-No install, no account, no key. 194 species for landscape design: trees, shrubs, perennials, grasses, groundcovers and climbers, each with its botanical name and its real size. The GLB imports into **SketchUp** (File > Import), Blender, Twinmotion, Enscape, Unreal, Unity, Godot and three.js. Browse them on [plantmorph.com](https://plantmorph.com/plantes/) or in the [public catalogue](https://github.com/pollenetpixels/plantmorph-catalog).
+No install, no account, no key. More than 500 species for landscape design: trees, shrubs, perennials, grasses, groundcovers and climbers, each with its botanical name and its real size. The GLB imports into **SketchUp** (File > Import), Blender, Twinmotion, Enscape, Unreal, Unity, Godot and three.js. Browse them on [plantmorph.com](https://plantmorph.com/plantes/) or in the [public catalogue](https://github.com/pollenetpixels/plantmorph-catalog).
 
 ## Commands
 
@@ -57,7 +57,7 @@ Three rules, also given in [llms.txt](https://plantmorph.com/llms.txt):
 
 - **Real scale.** Metres, y up, origin at the collar (the base of the plant). Never rescale a plant to fit: a smaller plant is another growth stage.
 - **Never substitute a species.** If the one you need is missing, say so and [ask for it](https://github.com/pollenetpixels/plantmorph-catalog/issues).
-- **Botanical status.** Some models are “from model knowledge, not botanically validated”; the output says so. Exposure, soil and hardiness are not recorded yet: check them for the site.
+- **Botanical status.** Some models are “from model knowledge, not botanically validated”; the output says so. Hardiness is not recorded, and exposure and soil are known for part of the species only: check them for the site.
 
 ## What you get
 
