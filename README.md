@@ -72,7 +72,7 @@ This tool is MIT licensed. **The models are not**: they are under the [PlantMorp
 - **Free** in your personal and commercial projects, as many as you like: plans, images, videos, games, apps, work for clients. You may modify the models and hand over a project that contains them.
 - **Not allowed**: selling, sharing or re-hosting the model files themselves, collecting them in bulk, or using them to build or train a commercial 3D model generator.
 - A site or an app that shows a scene may host the models of that scene, without offering them for download. Keep the files out of public repositories.
-- A tool whose users pick plants loads each file from plantmorph.com, at its `model_url`, names itself in the `User-Agent` header and says the plants come from PlantMorph. A site or tool mainly meant to offer 3D models for download, ours alone or among others, needs a written agreement; an extension or a garden tool that places plants in its user’s scene does not.
+- A tool whose users pick plants loads each file from plantmorph.com, at its `model_url`, names itself in the `User-Agent` header and says the plants come from PlantMorph. A site or tool mainly meant to offer 3D models for download, ours alone or among others, needs a written agreement.
 - Please credit PlantMorph when you publish (a request, not a condition): `add` prints the line to copy.
 
 Éco files obtained from 13 December 2026 until this licence took over on 26 December 2026 were also offered under CC BY 4.0 and keep that licence, with its required credit line. The licence is written inside each file.
