@@ -8,13 +8,14 @@ npx plantmorph add acer-palmatum
 ```
 
 ```
-Acer palmatum (Érable palmé du Japon): saved models/acer-palmatum-eco.glb (1080 KB)
-Real size 4.05 m tall, 4.9 m wide. Metres, y up, origin at the collar: do not scale it.
+Acer palmatum (Érable palmé du Japon): saved models/acer-palmatum-eco.glb (1955 KB)
+Real size 4.71 m tall, 6.22 m wide. Metres, y up, origin at the collar: do not scale it.
 SketchUp: File > Import, pick the .glb. three.js: new GLTFLoader().load('/models/acer-palmatum-eco.glb', (gltf) => scene.add(gltf.scene));
-Credit (CC BY 4.0): Acer palmatum by PlantMorph (https://plantmorph.com/plantes/acer-palmatum), CC BY 4.0
+Licence: free for personal and commercial projects, handing the project to a client included; a site or an app may host the models its scene shows; do not sell, share or re-host the file itself (https://plantmorph.com/conditions-beta)
+Credit: Acer palmatum by PlantMorph (https://plantmorph.com/plantes/acer-palmatum)
 ```
 
-No install, no account, no key. More than 500 species for landscape design: trees, shrubs, perennials, grasses, groundcovers and climbers, each with its botanical name and its real size. The GLB imports into **SketchUp** (File > Import), Blender, Twinmotion, Enscape, Unreal, Unity, Godot and three.js. Browse them on [plantmorph.com](https://plantmorph.com/plantes/) or in the [public catalogue](https://github.com/pollenetpixels/plantmorph-catalog).
+No install, no account, no key. More than 850 species for landscape design: trees, shrubs, perennials, grasses, groundcovers and climbers, each with its botanical name and its real size. The GLB imports into **SketchUp** (File > Import), Blender, Twinmotion, Enscape, Unreal, Unity, Godot and three.js. Browse them on [plantmorph.com](https://plantmorph.com/plantes/) or in the [public catalogue](https://github.com/pollenetpixels/plantmorph-catalog).
 
 ## Commands
 
@@ -62,11 +63,19 @@ Three rules, also given in [llms.txt](https://plantmorph.com/llms.txt):
 
 ## What you get
 
-The free Éco model of each species, at the stage and season of its sheet. Other seasons, ages, habits, the 2D plan and the low poly, Standard and Détail qualities are part of [PlantMorph Pro](https://plantmorph.com/offres); the [studio](https://plantmorph.com/bibliotheque) shows them all on screen for free.
+The free Éco model of each species, at the stage and season of its sheet. Other seasons, ages, habits, the 2D plan and the low poly, Standard and Détail qualities are part of [PlantMorph Pro](https://plantmorph.com/offres) (coming soon, not on sale yet); the [studio](https://plantmorph.com/bibliotheque) shows them all on screen for free.
 
 ## Licence
 
-This tool is MIT licensed. **The models are not**: they have [their own terms](https://plantmorph.com/conditions-beta). The free Éco model of every species is yours under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) or the PlantMorph licence, whichever suits you: use it, change it, share it or sell it, commercially too, keeping its credit line under CC BY, or without any credit under the PlantMorph licence as long as you do not redistribute the file itself. The one thing not allowed: using PlantMorph to build or train a commercial 3D asset generator.
+This tool is MIT licensed. **The models are not**: they are under the [PlantMorph licence](https://plantmorph.com/conditions-beta) (in French, with an [English summary](https://plantmorph.com/conditions-beta#licence-en)).
+
+- **Free** in your personal and commercial projects, as many as you like: plans, images, videos, games, apps, work for clients. You may modify the models and hand over a project that contains them.
+- **Not allowed**: selling, sharing or re-hosting the model files themselves, collecting them in bulk, or using them to build or train a commercial 3D model generator.
+- A site or an app that shows a scene may host the models of that scene, without offering them for download. Keep the files out of public repositories.
+- A tool whose users pick plants loads each file from plantmorph.com, at its `model_url`, names itself in the `User-Agent` header and says the plants come from PlantMorph. A site or tool mainly meant to offer 3D models for download, ours alone or among others, needs a written agreement; an extension or a garden tool that places plants in its user’s scene does not.
+- Please credit PlantMorph when you publish (a request, not a condition): `add` prints the line to copy.
+
+Éco files obtained from 13 December 2026 until this licence took over on 26 December 2026 were also offered under CC BY 4.0 and keep that licence, with its required credit line. The licence is written inside each file.
 
 ---
 

@@ -12,7 +12,7 @@ const species = (id, extra = {}) => ({
   stratum: 'shrub', stratum_fr: 'Arbuste', group: 'shrubs', foliage: 'deciduous', size_m: { height: 1.5, width: 1.2 },
   flowering_months: [5, 6], status: { level: 'knowledge', label: 'From model knowledge, not botanically validated' },
   page: `${SITE}/plantes/${id.replace(/_/g, '-')}`, model_url: `${SITE}/modeles/${id.replace(/_/g, '-')}-eco.glb`,
-  licence: 'CC-BY-4.0 OR LicenseRef-PlantMorph', credit: `${extra.taxon ?? id} by PlantMorph (${SITE}/plantes/${id.replace(/_/g, '-')}), CC BY 4.0`,
+  licence: 'LicenseRef-PlantMorph', credit: `${extra.taxon ?? id} by PlantMorph (${SITE}/plantes/${id.replace(/_/g, '-')})`,
   ...extra
 });
 const CATALOG = {
@@ -109,7 +109,9 @@ test('search prints one line per species and the next command; --json for agents
   const data = JSON.parse(json.out);
   assert.equal(data.count, 1);
   assert.equal(data.results[0].model_url, `${SITE}/modeles/salvia-nemorosa-caradonna-eco.glb`);
-  assert.match(data.results[0].credit, /CC BY 4\.0/);
+  assert.match(data.results[0].credit, /by PlantMorph \(/);
+  assert.equal(data.results[0].licence_url, 'https://plantmorph.com/conditions-beta');
+  assert.doesNotMatch(json.out, /CC.BY/);
 });
 
 test('nothing found: exit 1 and no substitute offered', async () => {
@@ -130,7 +132,9 @@ test('add saves the GLB in public/models of a web project, with credit, size and
   assert.match(r.out, /saved public\/models\/acer-palmatum-eco\.glb/);
   assert.match(r.out, /4.05 m tall.*do not scale it/);
   assert.match(r.out, /SketchUp: File > Import/);
-  assert.match(r.out, /Credit \(CC BY 4\.0\): Acer palmatum by PlantMorph/);
+  assert.match(r.out, /^Credit: Acer palmatum by PlantMorph/m);
+  assert.match(r.out, /^Licence: free for personal and commercial projects.*; do not sell, share or re-host the file itself \(https:\/\/plantmorph\.com\/conditions-beta\)$/m);
+  assert.doesNotMatch(r.out, /CC.BY/);
   assert.match(r.out, /not botanically validated/);
   assert.ok(net.seen.every(req => /^plantmorph-cli\//.test(req.agent)), 'a User-Agent naming the tool on every request');
 });
