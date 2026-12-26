@@ -1,0 +1,41 @@
+# npm (https://www.npmjs.com/package/plantmorph).
+# Publishing is always started by hand: Actions > npm > Run workflow, on main. No token is stored: npm trusts this
+# file by its name (npmjs.com > plantmorph > Settings > Trusted publishing), so do not rename it.
+# A published version is immutable: raise the version in package.json and lib/cli.mjs before publishing again.
+name: npm
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  NPM_VERSION: 11.21.3 # trusted publishing needs npm 11.5.1 and Node 22.14 at least
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write # proves to npm that this repository belongs to pollenetpixels
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check Node and the version to publish
+        run: |
+          set -euo pipefail
+          node -e 'const [a, b] = process.versions.node.split(".").map(Number); if (a < 22 || (a === 22 && b < 14)) { console.log(`::error::Node ${process.version} is too old, 22.14 is needed`); process.exit(1); }'
+          version=$(node -p 'require("./package.json").version')
+          status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' "https://registry.npmjs.org/plantmorph/$version")
+          if [ "$status" = 200 ]; then echo "::error::plantmorph $version is already on npm, raise the version first"; exit 1; fi
+          echo "plantmorph $version" >> "$GITHUB_STEP_SUMMARY"
+      - run: npm test
+      - name: Publish
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/npm" --no-audit --no-fund "npm@$NPM_VERSION"
+          "$RUNNER_TEMP/npm/node_modules/.bin/npm" publish --access public
