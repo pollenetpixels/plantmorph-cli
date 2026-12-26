@@ -38,4 +38,9 @@ jobs:
         run: |
           set -euo pipefail
           npm install --prefix "$RUNNER_TEMP/npm" --no-audit --no-fund "npm@$NPM_VERSION"
-          "$RUNNER_TEMP/npm/node_modules/.bin/npm" publish --access public
+          if ! "$RUNNER_TEMP/npm/node_modules/.bin/npm" publish --access public --logs-dir "$RUNNER_TEMP/npm-logs"; then
+            # npm says only "need auth" when it does not trust this workflow: its log holds the reason.
+            reason=$(grep -hoE 'verbose oidc .*|silly oidc .*' "$RUNNER_TEMP"/npm-logs/*.log | tail -1 || true)
+            echo "::error::Not published. ${reason:-No answer about trusted publishing.} Check npmjs.com > plantmorph > Settings > Trusted publishing: pollenetpixels, plantmorph-cli, publish-npm.yml, npm publish allowed."
+            exit 1
+          fi
