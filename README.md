@@ -15,7 +15,7 @@ Licence: free for personal and commercial projects, handing the project to a cli
 Credit: Acer palmatum by PlantMorph (https://plantmorph.com/plantes/acer-palmatum)
 ```
 
-No install, no account, no key. More than 850 species for landscape design: trees, shrubs, perennials, grasses, groundcovers and climbers, each with its botanical name and its real size. The GLB imports into **SketchUp** (File > Import), Blender, Twinmotion, Enscape, Unreal, Unity, Godot and three.js. Browse them on [plantmorph.com](https://plantmorph.com/plantes/) or in the [public catalogue](https://github.com/pollenetpixels/plantmorph-catalog).
+No install, no account, no key. More than 890 species for landscape design: trees, shrubs, perennials, grasses, groundcovers and climbers, each with its botanical name and its real size. The GLB imports into **SketchUp** (File > Import), Blender, Twinmotion, Enscape, Unreal, Unity, Godot and three.js. Browse them on [plantmorph.com](https://plantmorph.com/plantes/) or in the [public catalogue](https://github.com/pollenetpixels/plantmorph-catalog).
 
 ## Commands
 
