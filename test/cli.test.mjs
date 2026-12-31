@@ -131,7 +131,7 @@ test('add saves the GLB in public/models of a web project, with credit, size and
   assert.equal(saved.subarray(0, 4).toString(), 'glTF');
   assert.match(r.out, /saved public\/models\/acer-palmatum-eco\.glb/);
   assert.match(r.out, /4.05 m tall.*do not scale it/);
-  assert.match(r.out, /SketchUp: File > Import/);
+  assert.match(r.out, /SketchUp 2024 Pro or Studio: File > Import/);
   assert.match(r.out, /^Credit: Acer palmatum by PlantMorph/m);
   assert.match(r.out, /^Licence: free for personal and commercial projects.*; do not sell, share or re-host the file itself \(https:\/\/plantmorph\.com\/conditions-beta\)$/m);
   assert.doesNotMatch(r.out, /CC.BY/);

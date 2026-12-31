@@ -10,12 +10,12 @@ npx plantmorph add acer-palmatum
 ```
 Acer palmatum (Érable palmé du Japon): saved models/acer-palmatum-eco.glb (1955 KB)
 Real size 4.71 m tall, 6.22 m wide. Metres, y up, origin at the collar: do not scale it.
-SketchUp: File > Import, pick the .glb. three.js: new GLTFLoader().load('/models/acer-palmatum-eco.glb', (gltf) => scene.add(gltf.scene));
+SketchUp 2024 Pro or Studio: File > Import, pick the .glb. three.js: new GLTFLoader().load('/models/acer-palmatum-eco.glb', (gltf) => scene.add(gltf.scene));
 Licence: free for personal and commercial projects, handing the project to a client included; a site or an app may host the models its scene shows; do not sell, share or re-host the file itself (https://plantmorph.com/conditions-beta)
 Credit: Acer palmatum by PlantMorph (https://plantmorph.com/plantes/acer-palmatum)
 ```
 
-No install, no account, no key. More than 890 species for landscape design: trees, shrubs, perennials, grasses, groundcovers and climbers, each with its botanical name and its real size. The GLB imports into **SketchUp** (File > Import), Blender, Twinmotion, Enscape, Unreal, Unity, Godot and three.js. Browse them on [plantmorph.com](https://plantmorph.com/plantes/) or in the [public catalogue](https://github.com/pollenetpixels/plantmorph-catalog).
+No install, no account, no key. More than 860 species for landscape design: trees, shrubs, perennials, grasses, groundcovers and climbers, each with its botanical name and its real size. The GLB imports into **SketchUp** 2024 Pro or Studio (File > Import; [free extension](https://plantmorph.com/sketchup/plantmorph.rbz) for earlier versions), Blender, Twinmotion, Enscape, Unreal, Unity, Godot and three.js. Browse them on [plantmorph.com](https://plantmorph.com/plantes/) or in the [public catalogue](https://github.com/pollenetpixels/plantmorph-catalog).
 
 ## Commands
 

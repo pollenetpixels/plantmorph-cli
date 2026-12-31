@@ -1,6 +1,6 @@
 {
   "name": "plantmorph",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Real plant species in 3D at real scale for landscape and garden designers: free GLB models with botanical names for SketchUp, Twinmotion, Blender and three.js.",
   "type": "module",
   "bin": {
